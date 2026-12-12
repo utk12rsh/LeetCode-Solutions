@@ -13,24 +13,25 @@
  */
 public class Solution {
     public int MaxDepth(TreeNode root) {
-        if(root == null) return 0;
-
-        int maxDepth = 0;
-        Queue<TreeNode> nodes = new Queue<TreeNode>();
-        nodes.Enqueue(root);
-        while(nodes.Count > 0){
-            int processedNodesPerLevel = 0;
-            int nodesCountPerLevel = nodes.Count;
-            while(processedNodesPerLevel < nodesCountPerLevel){
-                TreeNode currNode = nodes.Dequeue();
-                if(currNode.left != null) 
-                    nodes.Enqueue(currNode.left);
-                if(currNode.right != null)
-                    nodes.Enqueue(currNode.right); 
-                processedNodesPerLevel++;
-            }
-            maxDepth++;
-        }
+        if(root == null)
+            return 0;
+        
+        int maxDepth = 0; 
+        int depth = 0;
+        MaxDepth(ref maxDepth, ref depth, root);
         return maxDepth;
+    }
+
+    public void MaxDepth(ref int maxDepth, ref int depth, TreeNode curr){
+        if(curr == null){
+            if(depth > maxDepth){
+                maxDepth = depth;
+            }
+            return;
+        }
+        depth++;
+        MaxDepth(ref maxDepth, ref depth, curr.left);
+        MaxDepth(ref maxDepth, ref depth, curr.right);
+        depth--;
     }
 }
