@@ -12,35 +12,29 @@
  * }
  */
 public class Solution {
-   public bool HasPathSum(TreeNode root, int targetSum) {
+    public bool HasPathSum(TreeNode root, int targetSum) {
+        if(root == null)
+            return false;
+        
+        var stack = new Stack<(TreeNode, int)>();
+        stack.Push((root, root.val));
 
-    if(root == null) return false;
+        while(stack.Count > 0){
+            var(curr, sum) = stack.Pop();
 
-    var stack = new Stack<(TreeNode, int)>();
+            if(curr.left == null && curr.right == null){
+                if(sum == targetSum){
+                    return true;
+                }
+            }
 
-    stack.Push((root, root.val));
-
-    while(stack.Count > 0) {
-
-        var (curr, sum) = stack.Pop();
-
-        // Check if current node is a leaf
-        if(curr.left == null && curr.right == null) {
-            if(sum == targetSum)
-                return true;
+            if(curr.right != null)
+                stack.Push((curr.right, sum + curr.right.val));
+            
+            if(curr.left != null)
+                stack.Push((curr.left, sum + curr.left.val));
         }
 
-        // Push right child
-        if(curr.right != null) {
-            stack.Push((curr.right, sum + curr.right.val));
-        }
-
-        // Push left child
-        if(curr.left != null) {
-            stack.Push((curr.left, sum + curr.left.val));
-        }
+        return false;
     }
-
-    return false;
-}
 }
