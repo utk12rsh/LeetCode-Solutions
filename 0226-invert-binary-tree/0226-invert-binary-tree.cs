@@ -16,21 +16,21 @@ public class Solution {
         if(root == null)
             return root;
 
-        var q = new Queue<TreeNode>();
-        q.Enqueue(root);
+        var s = new Stack<TreeNode>();
+        s.Push(root);
 
-        while(q.Count > 0){
-            TreeNode curr = q.Dequeue();
+        while(s.Count > 0){
+            TreeNode curr = s.Pop();
             
             TreeNode temp = curr.left;
             curr.left = curr.right;
             curr.right = temp;
 
             if(curr.left != null)
-                q.Enqueue(curr.left);
+                s.Push(curr.left);
             
             if(curr.right != null)
-                q.Enqueue(curr.right);
+                s.Push(curr.right);
         }
 
         return root;
