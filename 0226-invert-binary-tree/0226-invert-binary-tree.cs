@@ -13,19 +13,26 @@
  */
 public class Solution {
     public TreeNode InvertTree(TreeNode root) {
-        Invert(root);
+        if(root == null)
+            return root;
+
+        var q = new Queue<TreeNode>();
+        q.Enqueue(root);
+
+        while(q.Count > 0){
+            TreeNode curr = q.Dequeue();
+            
+            TreeNode temp = curr.left;
+            curr.left = curr.right;
+            curr.right = temp;
+
+            if(curr.left != null)
+                q.Enqueue(curr.left);
+            
+            if(curr.right != null)
+                q.Enqueue(curr.right);
+        }
+
         return root;
-    }
-
-    public void Invert(TreeNode curr){
-        if(curr == null)
-            return;
-
-        TreeNode temp = curr.left;
-        curr.left = curr.right;
-        curr.right = temp;
-
-        Invert(curr.left);
-        Invert(curr.right);
     }
 }
