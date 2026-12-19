@@ -22,11 +22,8 @@ public class Solution {
             return;
 
         TreeNode temp = curr.left;
-        TreeNode left = curr.right;
-        TreeNode right = temp;
-
-        curr.left = left;
-        curr.right = right;
+        curr.left = curr.right;
+        curr.right = temp;
 
         Invert(curr.left);
         Invert(curr.right);
