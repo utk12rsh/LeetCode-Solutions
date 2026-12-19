@@ -13,47 +13,29 @@
  */
 public class Solution {
     public bool IsSymmetric(TreeNode root) {
-        Stack<int?> preOrder = new Stack<int?>();
-        Queue<int?> postOrder = new Queue<int?>();
+        Queue<TreeNode?> q = new Queue<TreeNode?>();
 
-        PreOrderTraversal(root, preOrder);
-        PostOrderTraversal(root, postOrder);
+        q.Enqueue(root.left);
+        q.Enqueue(root.right);
 
-        if(preOrder.Count != postOrder.Count)
-            return false;
-        
-        while(preOrder.Count > 0 && postOrder.Count > 0){
-            int? pre = preOrder.Pop();
-            int? post = postOrder.Dequeue();
+        while(q.Count > 0){
+            TreeNode? left = q.Dequeue();
+            TreeNode? right = q.Dequeue();
 
-            if(pre != post)
+            if(left == null && right == null)
+                continue;
+            
+            if(left == null || right == null)
                 return false;
+            
+            if(left.val != right.val)
+                return false;
+            
+            q.Enqueue(left.left);
+            q.Enqueue(right.right);
+            q.Enqueue(left.right);
+            q.Enqueue(right.left);
         }
-
         return true;
-
-    }
-
-    public void PreOrderTraversal(TreeNode curr, Stack<int?> preOrder){
-        if(curr == null){
-            preOrder.Push(null);
-            return;
-        }
-
-        preOrder.Push(curr.val);
-        PreOrderTraversal(curr.left, preOrder);
-        PreOrderTraversal(curr.right, preOrder);
-    }
-
-    public void PostOrderTraversal(TreeNode curr, Queue<int?> postOrder){
-        if(curr == null){
-            postOrder.Enqueue(null);
-            return;
-        }
-
-        PostOrderTraversal(curr.left, postOrder);
-        PostOrderTraversal(curr.right, postOrder);
-
-        postOrder.Enqueue(curr.val);
     }
 }
