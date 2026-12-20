@@ -13,18 +13,30 @@
  */
 public class Solution {
     public bool IsSameTree(TreeNode p, TreeNode q) {
-        if(p == null && q == null)
-            return true;
+        var queue = new Queue<TreeNode?>();
         
-        if(p == null || q == null)
-            return false;
+        queue.Enqueue(p);
+        queue.Enqueue(q);
 
-        if(p.val != q.val)
-            return false;
+        while(queue.Count > 0){
+            TreeNode? pCurr = queue.Dequeue();
+            TreeNode? qCurr = queue.Dequeue();
 
-        bool left = IsSameTree(p.left, q.left);
-        bool right = IsSameTree(p.right, q.right);
+            if(pCurr == null && qCurr == null)
+                continue;
+            
+            if(pCurr == null || qCurr == null)
+                return false;
+            
+            if(pCurr.val != qCurr.val)
+                return false;
 
-        return left && right;
+            queue.Enqueue(pCurr.left);
+            queue.Enqueue(qCurr.left);
+            queue.Enqueue(pCurr.right);
+            queue.Enqueue(qCurr.right);
+        }
+
+        return true;
     }
 }
