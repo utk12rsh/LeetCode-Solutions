@@ -13,14 +13,13 @@
  */
 public class Solution {
     public bool IsSameTree(TreeNode p, TreeNode q) {
-        var queue = new Queue<TreeNode?>();
-        
-        queue.Enqueue(p);
-        queue.Enqueue(q);
+        var s = new Stack<TreeNode?>();
+        s.Push(q);
+        s.Push(p);
 
-        while(queue.Count > 0){
-            TreeNode? pCurr = queue.Dequeue();
-            TreeNode? qCurr = queue.Dequeue();
+        while(s.Count > 0){
+            TreeNode? pCurr = s.Pop();
+            TreeNode? qCurr = s.Pop();
 
             if(pCurr == null && qCurr == null)
                 continue;
@@ -30,11 +29,11 @@ public class Solution {
             
             if(pCurr.val != qCurr.val)
                 return false;
-
-            queue.Enqueue(pCurr.left);
-            queue.Enqueue(qCurr.left);
-            queue.Enqueue(pCurr.right);
-            queue.Enqueue(qCurr.right);
+            
+            s.Push(qCurr.left);
+            s.Push(pCurr.left);
+            s.Push(qCurr.right);
+            s.Push(pCurr.right);
         }
 
         return true;
