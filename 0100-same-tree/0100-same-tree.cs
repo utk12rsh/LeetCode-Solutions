@@ -13,13 +13,18 @@
  */
 public class Solution {
     public bool IsSameTree(TreeNode p, TreeNode q) {
-        var s = new Stack<TreeNode?>();
-        s.Push(q);
-        s.Push(p);
+        var pStack = new Stack<TreeNode?>();
+        var qStack = new Stack<TreeNode?>();
 
-        while(s.Count > 0){
-            TreeNode? pCurr = s.Pop();
-            TreeNode? qCurr = s.Pop();
+        PreOrderOfP(p, pStack);
+        PreOrderOfQ(q, qStack);
+
+        if(pStack.Count != qStack.Count)
+            return false;
+
+        while(pStack.Count > 0){
+            TreeNode? pCurr = pStack.Pop();
+            TreeNode? qCurr = qStack.Pop();
 
             if(pCurr == null && qCurr == null)
                 continue;
@@ -29,13 +34,30 @@ public class Solution {
             
             if(pCurr.val != qCurr.val)
                 return false;
-            
-            s.Push(qCurr.left);
-            s.Push(pCurr.left);
-            s.Push(qCurr.right);
-            s.Push(pCurr.right);
         }
 
         return true;
+    }
+
+    public void PreOrderOfP(TreeNode p, Stack<TreeNode?> pStack){
+        if(p == null){
+            pStack.Push(p);
+            return;
+        }
+
+        pStack.Push(p);
+        PreOrderOfP(p.left, pStack);
+        PreOrderOfP(p.right, pStack);
+    }
+
+    public void PreOrderOfQ(TreeNode q, Stack<TreeNode?> qStack){
+        if(q == null){
+            qStack.Push(q);
+            return;
+        }
+
+        qStack.Push(q);
+        PreOrderOfQ(q.left, qStack);
+        PreOrderOfQ(q.right, qStack);
     }
 }
