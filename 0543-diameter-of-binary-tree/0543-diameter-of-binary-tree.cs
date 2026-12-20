@@ -12,21 +12,20 @@
  * }
  */
 public class Solution {
-    int diameter = 0;
     public int DiameterOfBinaryTree(TreeNode root) {
-        Height(root);
+        int diameter = 0;
+        Height(root, ref diameter);
         return diameter;
     }
 
-    public int Height(TreeNode curr){
+    public int Height(TreeNode curr, ref int diameter){
         if(curr == null)
             return 0;
 
-        int left = Height(curr.left);
-        int right = Height(curr.right);
+        int left = Height(curr.left,ref diameter);
+        int right = Height(curr.right,ref diameter);
 
         diameter = Math.Max(diameter, left+right);
-
         return 1 + Math.Max(left, right);
     }
 }
