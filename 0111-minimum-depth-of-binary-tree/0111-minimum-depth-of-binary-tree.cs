@@ -16,22 +16,22 @@ public class Solution {
         if(root == null)
             return 0;
         
-        var s = new Stack<(TreeNode, int)>();
-        s.Push((root, 1));
+        var q = new Queue<(TreeNode, int)>();
+        q.Enqueue((root, 1));
 
         int minDepth = int.MaxValue;
 
-        while(s.Count > 0){
-            var(curr, depth) = s.Pop();
+        while(q.Count > 0){
+            var(curr, depth) = q.Dequeue();
 
             if(curr.left == null && curr.right == null)
                 minDepth = Math.Min(minDepth, depth);
             
-            if(curr.right != null)
-                s.Push((curr.right, depth+1));
-            
             if(curr.left != null)
-                s.Push((curr.left, depth+1));
+                q.Enqueue((curr.left, depth + 1));
+            
+            if(curr.right != null)
+                q.Enqueue((curr.right, depth + 1));
         }
 
         return minDepth;
