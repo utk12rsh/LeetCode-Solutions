@@ -15,13 +15,25 @@ public class Solution {
     public int MinDepth(TreeNode root) {
         if(root == null)
             return 0;
+        
+        var s = new Stack<(TreeNode, int)>();
+        s.Push((root, 1));
 
-        int left = MinDepth(root.left);
-        int right = MinDepth(root.right);
+        int minDepth = int.MaxValue;
 
-        if(left == 0 || right == 0)
-            return 1 + Math.Max(left, right);
-        else
-            return 1 + Math.Min(left, right);
+        while(s.Count > 0){
+            var(curr, depth) = s.Pop();
+
+            if(curr.left == null && curr.right == null)
+                minDepth = Math.Min(minDepth, depth);
+            
+            if(curr.right != null)
+                s.Push((curr.right, depth+1));
+            
+            if(curr.left != null)
+                s.Push((curr.left, depth+1));
+        }
+
+        return minDepth;
     }
 }
