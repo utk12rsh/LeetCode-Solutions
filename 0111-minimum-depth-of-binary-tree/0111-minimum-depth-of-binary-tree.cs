@@ -19,13 +19,11 @@ public class Solution {
         var q = new Queue<(TreeNode, int)>();
         q.Enqueue((root, 1));
 
-        int minDepth = int.MaxValue;
-
         while(q.Count > 0){
             var(curr, depth) = q.Dequeue();
 
             if(curr.left == null && curr.right == null)
-                minDepth = Math.Min(minDepth, depth);
+                return depth;
             
             if(curr.left != null)
                 q.Enqueue((curr.left, depth + 1));
@@ -34,6 +32,6 @@ public class Solution {
                 q.Enqueue((curr.right, depth + 1));
         }
 
-        return minDepth;
+        return 0;
     }
 }
