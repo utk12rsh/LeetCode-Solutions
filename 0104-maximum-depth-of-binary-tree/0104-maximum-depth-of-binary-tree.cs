@@ -16,21 +16,31 @@ public class Solution {
         if(root == null)
             return 0;
         
-        var s = new Stack<(TreeNode, int)>();
-        s.Push((root, 1));
-        int maxDepth = 0;
+        var q = new Queue<TreeNode>();
+        int depth = 0;
 
-        while(s.Count > 0){
-            var (curr, depth) = s.Pop();
-            maxDepth = Math.Max(maxDepth, depth);
+        q.Enqueue(root);
 
-            if(curr.right != null)
-                s.Push((curr.right, depth+1));
-            
-            if(curr.left != null)
-                s.Push((curr.left, depth+1));
+        while(q.Count > 0){
+            int currLevelNodesCount = q.Count;
+            int currLevelProcessedNodesCount = 0;
+
+            while(currLevelProcessedNodesCount < currLevelNodesCount){
+                TreeNode curr = q.Dequeue();
+
+                if(curr.left != null)
+                    q.Enqueue(curr.left);
+                
+
+                if(curr.right != null)
+                    q.Enqueue(curr.right);
+                
+                currLevelProcessedNodesCount++;
+            }
+
+            depth++;
         }
 
-        return maxDepth;
+        return depth;
     }
 }
