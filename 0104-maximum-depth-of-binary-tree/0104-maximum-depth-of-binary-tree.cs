@@ -16,22 +16,21 @@ public class Solution {
         if(root == null)
             return 0;
         
-        int maxDepth = 0; 
-        int depth = 0;
-        MaxDepth(ref maxDepth, ref depth, root);
-        return maxDepth;
-    }
+        var s = new Stack<(TreeNode, int)>();
+        s.Push((root, 1));
+        int maxDepth = 0;
 
-    public void MaxDepth(ref int maxDepth, ref int depth, TreeNode curr){
-        if(curr == null){
-            if(depth > maxDepth){
-                maxDepth = depth;
-            }
-            return;
+        while(s.Count > 0){
+            var (curr, depth) = s.Pop();
+            maxDepth = Math.Max(maxDepth, depth);
+
+            if(curr.right != null)
+                s.Push((curr.right, depth+1));
+            
+            if(curr.left != null)
+                s.Push((curr.left, depth+1));
         }
-        depth++;
-        MaxDepth(ref maxDepth, ref depth, curr.left);
-        MaxDepth(ref maxDepth, ref depth, curr.right);
-        depth--;
+
+        return maxDepth;
     }
 }
