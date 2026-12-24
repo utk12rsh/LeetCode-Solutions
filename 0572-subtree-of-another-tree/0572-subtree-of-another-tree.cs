@@ -13,25 +13,30 @@
  */
 public class Solution {
     public bool IsSubtree(TreeNode root, TreeNode subRoot) {
-        string rootSerialized = SerializeTree(root, new StringBuilder());
-        string subRootSerialized = SerializeTree(subRoot, new StringBuilder());
-
-        return rootSerialized.Contains(subRootSerialized);
+        if(root == null)
+            return false;
+        
+        if(subRoot == null)
+            return true;
+        
+        if(IsSameTree(root, subRoot))
+            return true;
+        
+        return IsSubtree(root.left, subRoot)
+            || IsSubtree(root.right, subRoot);
     }
 
-    public string SerializeTree(TreeNode curr, StringBuilder sb){
-        if(curr == null){
-            sb.Append('#');
-            return sb.ToString();
-        }
+    public bool IsSameTree(TreeNode root, TreeNode subRoot){
+        if(root == null && subRoot == null)
+            return true;
+
+        if(root == null || subRoot == null)
+            return false;
         
-        sb.Append('@');
-        sb.Append(curr.val.ToString());
-        sb.Append('@');
-
-        SerializeTree(curr.left, sb);
-        SerializeTree(curr.right, sb);
-
-        return sb.ToString();
+        if(root.val != subRoot.val)
+            return false;
+        
+        return IsSameTree(root.left, subRoot.left)
+            && IsSameTree(root.right, subRoot.right); 
     }
 }
