@@ -13,30 +13,33 @@
  */
 public class Solution {
     public bool IsSubtree(TreeNode root, TreeNode subRoot) {
-        if(root == null)
-            return false;
-        
-        if(subRoot == null)
-            return true;
-        
-        if(IsSameTree(root, subRoot))
-            return true;
-        
-        return IsSubtree(root.left, subRoot)
-            || IsSubtree(root.right, subRoot);
+        string rootSerialized = SerializeTree(root, new StringBuilder());
+        string subRootSerialized = SerializeTree(subRoot, new StringBuilder());
+        Console.WriteLine(rootSerialized);
+        Console.WriteLine(subRootSerialized);
+        return rootSerialized.Contains(subRootSerialized);
     }
 
-    public bool IsSameTree(TreeNode root, TreeNode subRoot){
-        if(root == null && subRoot == null)
-            return true;
+    public string SerializeTree(TreeNode curr, StringBuilder sb){
+        var s = new Stack<TreeNode>();
+        s.Push(curr);
 
-        if(root == null || subRoot == null)
-            return false;
-        
-        if(root.val != subRoot.val)
-            return false;
-        
-        return IsSameTree(root.left, subRoot.left)
-            && IsSameTree(root.right, subRoot.right); 
+        while(s.Count > 0){
+            var temp = s.Pop();
+            sb.Append('@');
+            sb.Append(temp.val.ToString());
+            sb.Append('@');
+
+            if(temp.right != null)
+                s.Push(temp.right);
+            else
+                sb.Append("#r");
+            
+            if(temp.left != null)
+                s.Push(temp.left);
+            else
+                sb.Append("#l");
+        }
+        return sb.ToString();
     }
 }
