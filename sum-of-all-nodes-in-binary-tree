@@ -1,0 +1,281 @@
+# Sum of All Nodes in a Binary Tree – C#
+
+There are two recursive approaches to calculate the sum of all nodes in a binary tree:
+
+1. **Recursive approach using return values**
+2. **Recursive approach using a `ref` variable**
+
+Both approaches use DFS traversal.
+
+## Example Binary Tree
+
+```text
+          1
+         / \
+        2   3
+       / \
+      4   5
+```
+
+**Total Sum = 1 + 2 + 3 + 4 + 5 = 15**
+
+---
+
+# Approach 1: Recursion Using Return Values
+
+## Code
+
+```csharp
+public int SumOfAllNodes(TreeNode root)
+{
+    // Base case
+    if(root == null)
+        return 0;
+
+    // Calculate sum of left and right subtrees
+    return root.val
+        + SumOfAllNodes(root.left)
+        + SumOfAllNodes(root.right);
+}
+```
+
+## Intuition
+
+For every node:
+
+1. Calculate the sum of its left subtree.
+2. Calculate the sum of its right subtree.
+3. Add the current node's value.
+4. Return the calculated sum to its parent.
+
+**Important:** Each recursive call returns the sum of its own subtree.
+
+## Dry Run
+
+```text
+SumOfAllNodes(1)
+    |
+    |-- SumOfAllNodes(2)
+    |       |
+    |       |-- SumOfAllNodes(4)
+    |       |       |-- left = 0
+    |       |       |-- right = 0
+    |       |       |-- return 4
+    |       |
+    |       |-- SumOfAllNodes(5)
+    |               |-- left = 0
+    |               |-- right = 0
+    |               |-- return 5
+    |
+    |       return 2 + 4 + 5 = 11
+    |
+    |-- SumOfAllNodes(3)
+    |       |-- left = 0
+    |       |-- right = 0
+    |       |-- return 3
+    |
+    return 1 + 11 + 3 = 15
+```
+
+### Return Value Calculation
+
+| Node | Left Sum | Right Sum | Returned Sum |
+|---|---:|---:|---:|
+| 4 | 0 | 0 | 4 |
+| 5 | 0 | 0 | 5 |
+| 2 | 4 | 5 | 11 |
+| 3 | 0 | 0 | 3 |
+| 1 | 11 | 3 | 15 |
+
+## Complexity
+
+- **Time Complexity:** O(n) – Every node is visited exactly once.
+- **Space Complexity:** O(h) – Recursive call stack, where h is the height of the tree.
+  - Balanced tree: O(log n)
+  - Skewed tree: O(n)
+
+---
+
+# Approach 2: Recursion Using `ref` Variable
+
+## Code
+
+```csharp
+public int SumOfAllNodes(TreeNode root, ref int sum)
+{
+    // Base case
+    if(root == null)
+        return 0;
+
+    // Add current node value to shared sum
+    sum += root.val;
+
+    // Traverse left and right subtrees
+    SumOfAllNodes(root.left, ref sum);
+    SumOfAllNodes(root.right, ref sum);
+
+    return sum;
+}
+```
+
+## Main Method
+
+```csharp
+int sum = 0;
+
+int totalSum = SumOfAllNodes(node1, ref sum);
+
+Console.WriteLine(totalSum);
+```
+
+## Intuition
+
+Instead of returning the sum of individual subtrees, we maintain one shared variable called `sum`.
+
+1. Whenever we visit a node, add its value to `sum`.
+2. Pass the same variable by reference to left and right recursive calls.
+3. Once all nodes have been visited, the variable contains the total sum.
+
+**Important:** Because we use `ref`, all recursive calls modify the same variable.
+
+## Dry Run
+
+Initial value:
+
+```text
+sum = 0
+```
+
+Tree:
+
+```text
+          1
+         / \
+        2   3
+       / \
+      4   5
+```
+
+Execution:
+
+| Step | Visited Node | Operation | Sum |
+|---|---:|---|---:|
+| 1 | 1 | sum += 1 | 1 |
+| 2 | 2 | sum += 2 | 3 |
+| 3 | 4 | sum += 4 | 7 |
+| 4 | 5 | sum += 5 | 12 |
+| 5 | 3 | sum += 3 | 15 |
+
+Final result:
+
+```text
+totalSum = 15
+```
+
+## How `ref` Works
+
+Consider:
+
+```csharp
+int sum = 0;
+
+SumOfAllNodes(root, ref sum);
+```
+
+When we pass `sum` using `ref`, recursive calls receive access to the same variable.
+
+```text
+                 sum = 0
+                    |
+             Node 1: sum = 1
+                    |
+             Node 2: sum = 3
+                    |
+             Node 4: sum = 7
+                    |
+             Node 5: sum = 12
+                    |
+             Node 3: sum = 15
+```
+
+There is no separate sum variable created for each recursive call.
+
+## Complexity
+
+- **Time Complexity:** O(n) – Every node is visited exactly once.
+- **Space Complexity:** O(h) – Recursive call stack.
+  - Balanced tree: O(log n)
+  - Skewed tree: O(n)
+
+---
+
+# Comparison Between Both Approaches
+
+| Comparison | Return Value | `ref` Variable |
+|---|---|---|
+| How sum is calculated | Returns subtree sum | Updates shared sum |
+| Additional variable | No | Yes |
+| Uses `ref` | No | Yes |
+| Base case | Returns 0 | Returns 0 |
+| Recursive calls | Return values are added | Return values are ignored |
+| Time Complexity | O(n) | O(n) |
+| Space Complexity | O(h) | O(h) |
+
+---
+
+# Which Approach Should You Prefer?
+
+**I recommend Approach 1 (Return Value).**
+
+Reasons:
+
+1. It is simpler and cleaner.
+2. It does not require a reference variable.
+3. Every recursive function independently calculates and returns its subtree's sum.
+4. It follows the natural divide-and-conquer pattern of tree recursion.
+
+Approach 2 is also valid and helps understand how `ref` maintains shared state across recursive calls.
+
+---
+
+# Interview Revision Notes
+
+## Pattern 1 – Return Value
+
+```csharp
+if(root == null)
+    return 0;
+
+return root.val
+    + Function(root.left)
+    + Function(root.right);
+```
+
+Use this when you need to calculate something from the left and right subtrees and return the result to the parent.
+
+## Pattern 2 – Shared Reference Variable
+
+```csharp
+if(root == null)
+    return 0;
+
+sum += root.val;
+
+Function(root.left, ref sum);
+Function(root.right, ref sum);
+
+return sum;
+```
+
+Use this when you want to maintain a shared result while traversing the tree.
+
+## Key Takeaway
+
+Both approaches use DFS traversal and visit every node exactly once.
+
+The difference is where the accumulated result is maintained:
+
+- **Return Value:** The result is calculated and passed back through recursive function returns.
+- **`ref` Variable:** The result is maintained in one shared variable and updated during traversal.
+
+**Interview recommendation:** Prefer the return-value approach for this problem because it is cleaner and follows the natural recursive tree pattern.
