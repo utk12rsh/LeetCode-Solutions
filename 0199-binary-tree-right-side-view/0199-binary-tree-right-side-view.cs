@@ -16,19 +16,23 @@ public class Solution {
         if(root == null)
             return new List<int>();
         
-        return RightSideView(root, 1, new List<int>());
-    }
+        var ans = new List<int>();
+        var s = new Stack<(TreeNode, int)>();
+        s.Push((root, 1));
 
-    public IList<int> RightSideView(TreeNode curr, int depth, List<int> ans){
-        if(curr == null)
-            return new List<int>();
-        
-        if(depth > ans.Count){
-            ans.Add(curr.val);
+        while(s.Count > 0){
+            var(curr, depth) = s.Pop();
+
+            if(depth > ans.Count)
+                ans.Add(curr.val);
+            
+            if(curr.left != null)
+                s.Push((curr.left, depth+1));
+            
+            if(curr.right != null)
+                s.Push((curr.right, depth+1));
         }
 
-        RightSideView(curr.right, depth+1, ans);
-        RightSideView(curr.left, depth+1, ans);
         return ans;
     }
 }
