@@ -17,20 +17,26 @@ public class Solution {
             return new List<int>();
         
         var ans = new List<int>();
-        var s = new Stack<(TreeNode, int)>();
-        s.Push((root, 1));
+        var q = new Queue<(TreeNode, int)>();
+        q.Enqueue((root, 1));
 
-        while(s.Count > 0){
-            var(curr, depth) = s.Pop();
+        while(q.Count > 0){
+            int currLevelNodesCount = q.Count;
+            int processedNodesCount = 0;
+            while(processedNodesCount < currLevelNodesCount){
+                var(curr, depth) = q.Dequeue();
 
-            if(depth > ans.Count)
-                ans.Add(curr.val);
-            
-            if(curr.left != null)
-                s.Push((curr.left, depth+1));
-            
-            if(curr.right != null)
-                s.Push((curr.right, depth+1));
+                if(depth > ans.Count)
+                    ans.Add(curr.val);
+                
+                if(curr.right != null)
+                    q.Enqueue((curr.right, depth + 1));
+                
+                if(curr.left != null)
+                    q.Enqueue((curr.left, depth + 1));
+                
+                processedNodesCount++;
+            }
         }
 
         return ans;
