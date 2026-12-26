@@ -15,23 +15,23 @@ public class Solution {
     public int GoodNodes(TreeNode root) {
         if(root == null)
             return 0;
-        
-        var s = new Stack<(TreeNode, int)>();
-        s.Push((root, root.val));
+
+        var q = new Queue<(TreeNode, int)>();
+        q.Enqueue((root, root.val));
 
         int count = 0;
 
-        while(s.Count > 0){
-            var(curr, maxSeenSoFar) = s.Pop();
-            
+        while(q.Count > 0){
+            var(curr, maxSeenSoFar) = q.Dequeue();
+
             if(curr.val >= maxSeenSoFar)
                 count++;
             
-            if(curr.right != null)
-                s.Push((curr.right, Math.Max(curr.right.val, maxSeenSoFar)));
-            
             if(curr.left != null)
-                s.Push((curr.left, Math.Max(curr.left.val, maxSeenSoFar)));
+                q.Enqueue((curr.left, Math.Max(curr.left.val, maxSeenSoFar)));
+            
+            if(curr.right != null)
+                q.Enqueue((curr.right, Math.Max(curr.right.val, maxSeenSoFar)));
         }
         return count;
     }
