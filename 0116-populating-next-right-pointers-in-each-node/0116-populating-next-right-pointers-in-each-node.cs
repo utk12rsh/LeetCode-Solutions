@@ -26,33 +26,32 @@ public class Solution {
         if(root == null)
             return root;
         
-        var q = new Queue<Node>();
-        q.Enqueue(root);
+        ConnectLeftToRight(root);
+        ConnectRightToLeft(root);
 
-        while(q.Count > 0){
-            int processedNodesCount = 0;
-            int currLevelNodesCount = q.Count;
-
-            while(processedNodesCount < currLevelNodesCount){
-                var curr = q.Dequeue();
-
-                if(processedNodesCount == currLevelNodesCount - 1){
-                   curr.next = null; 
-                }
-                else{
-                    var peek = q.Peek();
-                    curr.next = peek;
-                }
-
-                if(curr.left != null)
-                    q.Enqueue(curr.left);
-                
-                if(curr.right != null)
-                    q.Enqueue(curr.right);
-                
-                processedNodesCount++;
-            }
-        }
         return root;
+    }
+
+    public void ConnectLeftToRight(Node curr){
+        if(curr == null)
+            return;
+        
+        if(curr.left != null && curr.right != null)
+            curr.left.next = curr.right;
+        
+        ConnectLeftToRight(curr.left);
+        ConnectLeftToRight(curr.right);
+    }
+
+    public void ConnectRightToLeft(Node curr){
+        if(curr == null)
+            return;
+        
+        if(curr.right != null && curr.next != null && curr.next.left != null){
+            curr.right.next = curr.next.left;
+        }
+
+        ConnectRightToLeft(curr.left);
+        ConnectRightToLeft(curr.right);
     }
 }
