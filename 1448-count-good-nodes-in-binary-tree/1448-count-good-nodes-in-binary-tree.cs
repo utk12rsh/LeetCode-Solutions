@@ -15,23 +15,24 @@ public class Solution {
     public int GoodNodes(TreeNode root) {
         if(root == null)
             return 0;
-        int count = 0;
-        int maxSeenSoFar = root.val;
-        return CountGoodNodes(root, ref count, maxSeenSoFar);
-    }
-
-    public int CountGoodNodes(TreeNode curr, ref int count, int maxSeenSoFar){
-        if(curr == null)
-            return 0;
         
-        if(curr.val >= maxSeenSoFar){
-            count++;
-            maxSeenSoFar = curr.val;
+        var s = new Stack<(TreeNode, int)>();
+        s.Push((root, root.val));
+
+        int count = 0;
+
+        while(s.Count > 0){
+            var(curr, maxSeenSoFar) = s.Pop();
+            
+            if(curr.val >= maxSeenSoFar)
+                count++;
+            
+            if(curr.right != null)
+                s.Push((curr.right, Math.Max(curr.right.val, maxSeenSoFar)));
+            
+            if(curr.left != null)
+                s.Push((curr.left, Math.Max(curr.left.val, maxSeenSoFar)));
         }
-
-        CountGoodNodes(curr.left, ref count, maxSeenSoFar);
-        CountGoodNodes(curr.right, ref count, maxSeenSoFar);
-
         return count;
     }
 }
