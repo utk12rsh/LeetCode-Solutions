@@ -36,7 +36,7 @@ public class Solution {
             while(processedNodesCount < currLevelNodesCount){
                 var curr = q.Dequeue();
 
-                if(q.Count == 0 || processedNodesCount == currLevelNodesCount - 1){
+                if(processedNodesCount == currLevelNodesCount - 1){
                    curr.next = null; 
                 }
                 else{
